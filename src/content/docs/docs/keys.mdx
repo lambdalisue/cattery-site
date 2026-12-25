@@ -1,0 +1,21 @@
+---
+title: Keys
+description: The keys Cattery binds of itself, and how to change them.
+---
+
+import Keys from "../../../components/Keys.astro";
+
+On Linux and Windows, <kbd>Ctrl</kbd> with a letter belongs to the program in the terminal, so Cattery's own keys add <kbd>Shift</kbd>.
+
+<Keys />
+
+## Change a key
+
+Bind keys in a file named `keys.toml`, beside the settings file. Each line gives a key a command, or takes its command away:
+
+```toml
+"Mod+t" = "window.new"
+"Mod+p" = "none"
+```
+
+`Mod` is `Cmd` on macOS and `Ctrl+Shift` elsewhere. Save the file and every open window follows. [Settings](/docs/settings/#keys) names all the keys and commands you can write.

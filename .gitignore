@@ -1,0 +1,11 @@
+/node_modules/
+/dist/
+/.astro/
+
+# Written by scripts/source.mjs from Cattery's own files.
+/public/favicon.svg
+/public/apple-touch-icon.png
+/src/content/docs/docs/concept.md
+/src/content/docs/docs/preferences.md
+/src/content/docs/docs/settings.md
+/src/content/docs/docs/window.md

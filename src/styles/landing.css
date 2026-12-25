@@ -1,0 +1,237 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 1.125rem/1.6 var(--font-text);
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+p {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+:is(h1, h2, h3) {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.625rem, 1.6rem + 3.6vw, 4.75rem);
+  line-height: 1;
+}
+h1 span {
+  display: block;
+}
+h2 {
+  font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem);
+  margin-bottom: 1.125rem;
+}
+h3 {
+  font-size: 1.25rem;
+}
+main a,
+footer a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+.hero a {
+  color: inherit;
+}
+.in {
+  width: min(100% - 2.5rem, 74rem);
+  margin-inline: auto;
+}
+.skip {
+  position: absolute;
+  z-index: 3;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.75rem 1rem;
+  background: var(--page);
+  color: var(--text);
+}
+.skip:focus {
+  top: 1rem;
+}
+
+header {
+  position: relative;
+  z-index: 2;
+  border-bottom: 0.875rem solid var(--plank);
+  background: var(--page);
+}
+header .in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.home {
+  flex: none;
+  margin-left: -0.75rem;
+}
+.home img {
+  display: block;
+}
+.home .on-dark,
+.home .on-light {
+  height: 4.375rem;
+  width: auto;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+nav a {
+  padding: 0.5rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  background: var(--wall);
+}
+.hero .in {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+.hero .shelf {
+  align-self: start;
+  padding-bottom: 1.5rem;
+}
+.pitch {
+  padding: 3.5rem 0;
+}
+.pitch > p {
+  margin: 1.5rem 0 1.75rem;
+  max-width: 34rem;
+  font-size: 1.25rem;
+}
+.pitch > .note {
+  margin: 0.875rem 0 0;
+  font-size: 1rem;
+}
+
+.find,
+.picture,
+.settings {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 2.5rem 3.5rem;
+  align-items: center;
+  padding-block: 6rem;
+}
+.find table + p {
+  margin-top: 1.5rem;
+}
+.picture {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  padding-block: 0 6rem;
+}
+
+.coats {
+  padding: 5rem 0;
+  background: var(--wall);
+}
+.coats a {
+  color: inherit;
+}
+.coats .in > p {
+  max-width: 38rem;
+}
+.coats h3 {
+  margin-top: 2.5rem;
+}
+.coats .after {
+  margin: 2.5rem 0 0;
+}
+
+.install .in {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 2.5rem 4rem;
+  padding-block: 0 6rem;
+}
+.ways h3 {
+  margin: 2rem 0 0.75rem;
+}
+.ways h3:first-child {
+  margin-top: 0.5rem;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+}
+footer p {
+  margin: 0.5rem 0;
+}
+
+@media (max-width: 60rem) {
+  .picture > div {
+    order: -1;
+  }
+  .hero .in,
+  .find,
+  .picture,
+  .settings,
+  .install .in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .find,
+  .settings {
+    gap: 1.5rem;
+    padding-block: 4rem;
+  }
+  .hero .in {
+    gap: 0;
+  }
+  .pitch {
+    order: 1;
+    padding: 1rem 0 3.5rem;
+  }
+  .coats {
+    padding: 4rem 0;
+  }
+  .install .in {
+    padding-block: 0 4rem;
+  }
+}
+@media (max-width: 34rem) {
+  .home .on-dark,
+  .home .on-light {
+    height: 3.5rem;
+  }
+  header nav {
+    gap: 0.25rem 1.125rem;
+  }
+}
