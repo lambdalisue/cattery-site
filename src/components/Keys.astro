@@ -1,0 +1,61 @@
+---
+import { defaultKeys } from "../../scripts/source.mjs";
+
+interface Props {
+  /** The commands to show; every command a key runs when left out. */
+  only?: string[];
+}
+
+const labels: Record<string, string> = {
+  "palette.open": "Open the command palette",
+  "window.new": "New window, in your home directory",
+  "window.new_here": "New window, in the directory you are in",
+  "window.close": "Close the window and leave its session running",
+  "session.end": "Close the window and end its session",
+  "window.close_all": "Close every window",
+  "session.next": "Show the next session",
+  "session.previous": "Show the previous session",
+  "prompt.previous": "Go to the previous prompt",
+  "prompt.next": "Go to the next prompt",
+  "search.find": "Find in the history",
+  "edit.copy": "Copy",
+  "edit.paste": "Paste",
+  "view.zoom_in": "Bigger text",
+  "view.zoom_out": "Smaller text",
+  "view.zoom_reset": "Text at its usual size",
+  "app.preferences": "Open Preferences",
+  "app.reload": "Read the settings files again",
+  "app.quit": "Quit Cattery",
+};
+
+const { macos, other } = defaultKeys();
+const bound = new Set([...macos.keys(), ...other.keys()]);
+const unnamed = [...bound].filter((command) => !(command in labels));
+if (unnamed.length > 0) throw new Error(`no description of ${unnamed.join(", ")}`);
+const commands = (Astro.props.only ?? Object.keys(labels)).filter((command) => bound.has(command));
+const split = (chord?: string) => chord?.split("+").map((key) => key || "+");
+---
+
+<table class="keys">
+  <thead>
+    <tr>
+      <th scope="col">To</th>
+      <th scope="col">macOS</th>
+      <th scope="col">Linux and Windows</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      commands.map((command) => (
+        <tr>
+          <th scope="row">{labels[command]}</th>
+          {[macos, other].map((keys, i) => (
+            <td data-on={i === 0 ? "macOS" : "Linux and Windows"}>
+              {split(keys.get(command))?.map((key) => <kbd>{key}</kbd>) ?? "Menu only"}
+            </td>
+          ))}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

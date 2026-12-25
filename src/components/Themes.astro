@@ -1,0 +1,55 @@
+---
+import { themes } from "../../scripts/source.mjs";
+
+interface Props {
+  dark: boolean;
+}
+const shown = themes().filter((theme) => theme.dark === Astro.props.dark);
+---
+
+<ul class="themes not-content">
+  {
+    shown.map(({ name, background, foreground, palette }) => (
+      <li>
+        <svg viewBox="100 100 824 824" aria-hidden="true" style={`background:${background}`}>
+          <path
+            d="M 650 60 C 650 380 710 540 630 650 C 570 732 452 716 444 636 C 438 580 492 552 534 580"
+            stroke={foreground}
+            stroke-width="58"
+          />
+          <path d="M 240 596 L 326 660 L 240 724" stroke={palette[1]} stroke-width="46" />
+          {[2, 3, 4, 5, 6].map((colour, i) => (
+            <circle cx={230 + i * 72} cy="830" r="23" fill={palette[colour]} />
+          ))}
+        </svg>
+        <span>{name}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(clamp(5rem, 10vw, 6.5rem), 1fr));
+    gap: 1.5rem 1.125rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.625rem;
+    border-radius: 23%;
+    box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.3);
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

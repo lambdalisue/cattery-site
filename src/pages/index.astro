@@ -1,0 +1,195 @@
+---
+import "../styles/base.css";
+import "../styles/landing.css";
+import logoLight from "@cattery/assets/logo/cattery-logo-horizontal-light.svg?url";
+import logoDark from "@cattery/assets/logo/cattery-logo-horizontal-dark.svg?url";
+import Analytics from "../components/Analytics.astro";
+import Command from "../components/Command.astro";
+import Keys from "../components/Keys.astro";
+import Shelf from "../components/Shelf.astro";
+import Shot from "../components/Shot.astro";
+import Themes from "../components/Themes.astro";
+
+const title = "Cattery: a terminal app whose sessions outlive their windows";
+const description =
+  "Cattery is a terminal app for macOS, Linux and Windows. Close a window and its session keeps running, ready to be opened again.";
+const url = new URL("/", Astro.site);
+const image = new URL("/social.png", Astro.site);
+const repository = "https://github.com/lambdalisue/cattery";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Cats' tails hang from a shelf, one of them in a terminal window, beside the words: Close the window. The session stays."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // The theme chosen in the documentation holds here too.
+      const kept = typeof localStorage !== "undefined" && localStorage.getItem("starlight-theme");
+      const system = matchMedia("(prefers-color-scheme: light)");
+      const draw = () =>
+        (document.documentElement.dataset.theme = kept || (system.matches ? "light" : "dark"));
+      draw();
+      system.addEventListener("change", draw);
+    </script>
+    <Analytics />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="in">
+        <a class="home" href="/" aria-label="Cattery">
+          <img class="on-light" src={logoLight} alt="" width="189" height="70" />
+          <img class="on-dark" src={logoDark} alt="" width="189" height="70" />
+        </a>
+        <nav aria-label="Main">
+          <a href="/docs/">Docs</a>
+          <a href="#install">Install</a>
+          <a href={repository}>GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="in">
+          <div class="pitch">
+            <h1><span>Close the window.</span> <span>The session stays.</span></h1>
+            <p>
+              Cattery is a terminal app for macOS, Linux and Windows. Its sessions live apart from
+              its windows, so what you were running is still there when you come back for it.
+            </p>
+            <Command command="brew install --cask lambdalisue/cattery/cattery" />
+            <p class="note">
+              For Apple silicon Macs. There are <a href="#install">downloads and a Nix package</a> too.
+            </p>
+          </div>
+          <Shelf />
+        </div>
+      </section>
+
+      <section class="in find">
+        <div>
+          <h2>Call a session back by a few letters</h2>
+          <p>
+            The command palette lists every session with its directory, what runs in it and how its
+            last command went. Type part of a name, and Return shows it in the window in front.
+          </p>
+          <Keys only={["palette.open", "window.close", "window.new"]} />
+          <p><a href="/docs/getting-started/">Get started with sessions</a></p>
+        </div>
+        <Shot
+          name="palette"
+          alt="The command palette over a terminal window. It lists three sessions whose windows are closed: vim in one directory, a failed make test in another and a Python web server in a third."
+          sizes="(min-width: 74rem) 44rem, (min-width: 60rem) 58vw, 92vw"
+        />
+      </section>
+
+      <section class="in picture">
+        <Shot
+          name="window"
+          alt="A Cattery window in which a program has drawn a chart of the day's tides as an image, above a table, a link and a git log."
+          sizes="(min-width: 74rem) 44rem, (min-width: 60rem) 58vw, 92vw"
+        />
+        <div>
+          <h2>What a terminal should do, it does</h2>
+          <p>
+            Images drawn with the kitty graphics protocol, links that open with a click, find in the
+            history, input methods, and steps from one prompt to the last.
+          </p>
+          <p>
+            The terminal itself is <a href="https://github.com/felis-terminal/felis">felis</a>.
+            Cattery brings its own copy, so there is nothing else to install.
+          </p>
+          <p><a href="/docs/window/">All a window does</a></p>
+        </div>
+      </section>
+
+      <section class="coats">
+        <div class="in">
+          <h2>Themes you know from Vim</h2>
+          <p>
+            Pick one for light and one for dark, and Cattery follows your system between them. A
+            theme file made for Ghostty works too.
+          </p>
+          <h3>Dark</h3>
+          <Themes dark />
+          <h3>Light</h3>
+          <Themes dark={false} />
+          <p class="after"><a href="/docs/themes/">Choose or add a theme</a></p>
+        </div>
+      </section>
+
+      <section class="in settings">
+        <div>
+          <h2>Change settings where you see them</h2>
+          <p>
+            Fonts, themes, opacity, the cursor and the shell are chosen in the
+            <a href="/docs/preferences/">Preferences window</a>, and the look of every open window follows at once.
+          </p>
+          <p>
+            What you choose is written to <a href="/docs/settings/">plain files</a> you can edit and
+            keep with your dotfiles. Your comments and their order stay as they were.
+          </p>
+        </div>
+        <Shot
+          name="preferences"
+          alt="The Preferences window on its Theme page, with the light and the dark theme, opacity, blur and columns."
+          sizes="(min-width: 74rem) 44rem, (min-width: 60rem) 58vw, 92vw"
+        />
+      </section>
+
+      <section class="install" id="install">
+        <div class="in">
+          <div>
+            <h2>Install Cattery</h2>
+            <p>
+              Cattery is early in development. Its behaviour and settings may still change from one
+              release to the next.
+            </p>
+            <p><a href="/docs/install/">Installation in full</a></p>
+          </div>
+          <div class="ways">
+            <h3>macOS on Apple silicon</h3>
+            <Command command="brew install --cask lambdalisue/cattery/cattery" />
+            <h3>Linux and Windows</h3>
+            <p>
+              Download the archive for your machine from the
+              <a href={`${repository}/releases/latest`}>latest release</a>.
+            </p>
+            <h3>Nix, on macOS and Linux</h3>
+            <Command command="nix profile add github:lambdalisue/cattery" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="in">
+      <p>A cattery is a place that houses many cats. This one is open source, under the MIT License.</p>
+      <nav aria-label="Footer">
+        <a href="/docs/">Docs</a>
+        <a href="/docs/concept/">Concept</a>
+        <a href={`${repository}/releases`}>Releases</a>
+        <a href={`${repository}/issues`}>Issues</a>
+        <a href="/docs/privacy/">Privacy</a>
+      </nav>
+    </footer>
+  </body>
+</html>

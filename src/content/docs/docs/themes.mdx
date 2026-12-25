@@ -1,0 +1,35 @@
+---
+title: Themes
+description: The themes Cattery ships, how to choose one, and how to add your own.
+---
+
+import Shot from "../../../components/Shot.astro";
+import Themes from "../../../components/Themes.astro";
+
+Cattery uses two themes: one while your system is light and one while it is dark. Choose both in **Preferences → Theme**, where you can also stay with one of the two.
+
+It starts with Dawnfox for light and Nightfox for dark. This is the one that goes with this page's own theme:
+
+<Shot name="code" alt="TypeScript code in Vim, coloured by Cattery's theme." />
+
+## Dark themes
+
+<Themes dark />
+
+## Light themes
+
+<Themes dark={false} />
+
+## Add your own
+
+Cattery reads theme files made for [Ghostty](https://ghostty.org).
+
+1. In **Preferences → Theme**, press **Open Folder** beside **Your themes**.
+2. Put the theme's file in that folder.
+3. Choose it by its file name.
+
+A theme named like one Cattery ships takes its place. [Settings](/docs/settings/#themes) says which of a theme's colours are used, and how to name themes in a file.
+
+## Licences
+
+Each theme stays under its own authors' licence. [The themes folder](https://github.com/lambdalisue/cattery/tree/main/crates/cattery/themes) lists where each one comes from.

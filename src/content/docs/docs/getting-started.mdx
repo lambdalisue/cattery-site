@@ -1,0 +1,76 @@
+---
+title: Getting started
+description: Close a window, find its session again, and make Cattery yours.
+---
+
+import Keys from "../../../components/Keys.astro";
+import Shot from "../../../components/Shot.astro";
+
+Start Cattery and a window opens on your login shell. This page walks through what sets it apart from other terminals.
+
+## Close a window and get its session back
+
+1. Start something that takes a while, or open a file in your editor.
+2. Close the window. The session is out of sight, and still running.
+3. Open a new window, then the command palette.
+4. The session is in the list. Choose it with the arrow keys and press <kbd>Return</kbd>. The window shows it in place of its own, which keeps running in turn.
+
+<Shot
+  name="palette"
+  alt="The command palette over a terminal window, listing three sessions whose windows are closed and, below them, Cattery's commands."
+/>
+
+Hold <kbd>Shift</kbd> with <kbd>Return</kbd> to open the session in a window of its own instead.
+
+<Keys only={["window.close", "window.new", "palette.open"]} />
+
+## Find a session
+
+Type in the palette to narrow the list: part of a session's name, its directory or what runs in it. Beside the list you see the chosen session's directory, its last command and how that ended.
+
+<Shot
+  name="palette-found"
+  alt="The palette with “ket” typed into it. One session is left, in ~/src/kettle, and its last command is shown as make test, failed (2)."
+/>
+
+The palette also lists Cattery's commands with their keys, so it is the place to look for anything else Cattery does.
+
+## End a session
+
+A session ends when its shell does, so `exit` works as always. To end one from outside:
+
+- Close its window with the key that ends the session too, below.
+- Choose it in the palette and press <kbd>Cmd</kbd> <kbd>Backspace</kbd>, or <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Backspace</kbd> on Linux and Windows. <kbd>Return</kbd> confirms.
+
+<Keys only={["session.end"]} />
+
+Quitting Cattery ends no session. A reboot does, and so does **Restart Daemon…** in the menu.
+
+## Open a folder
+
+```sh
+cattery ~/src/project
+```
+
+On macOS you can also drop a folder on Cattery's icon in the Dock, or right-click one in Finder and choose **New Cattery Window Here**.
+
+From a window, open another one in the directory you are in:
+
+<Keys only={["window.new_here"]} />
+
+## Make it yours
+
+Open Preferences to choose the font, the theme, the opacity, the cursor and the shell. Each change applies to the open windows as you make it, except the shell, which new sessions run.
+
+<Keys only={["app.preferences"]} />
+
+<Shot
+  name="preferences"
+  alt="The Preferences window on its Theme page. Font, Cursor and Shell are the other pages in its sidebar."
+/>
+
+If you would rather start each time on a new session than on the one used last, set **At start** there to **A new session**.
+
+- [Themes](/docs/themes/) shows the ones Cattery ships and how to add your own.
+- [Keys](/docs/keys/) lists every key and how to change it.
+- [Settings](/docs/settings/) covers the files behind the window.
