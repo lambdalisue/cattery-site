@@ -10,7 +10,7 @@ Cattery brings the felis it is built with. You do not need to install felis.
 On an Apple silicon Mac, with [Homebrew](https://brew.sh):
 
 ```sh
-brew install --cask lambdalisue/cattery/cattery
+brew install --cask lambdalisue/tap/cattery
 ```
 
 Without Homebrew, download the disk image from the [latest release](https://github.com/lambdalisue/cattery/releases/latest) and drag Cattery to Applications. Cattery is signed with a self-signed certificate, not an Apple Developer ID, so macOS stops a downloaded copy from opening. Either allow it in **System Settings → Privacy & Security**, or remove its quarantine:
